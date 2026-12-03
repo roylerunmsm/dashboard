@@ -1,0 +1,94 @@
+/* ===== Estilos de la app (login, navegación, gestión) — mismo lenguaje visual del dashboard ===== */
+[hidden]{display:none!important}
+.btn{font:600 14px "Fira Sans";min-height:40px;padding:0 14px;border-radius:4px;border:1px solid var(--gr);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--mut)}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff}
+.btn.te{background:var(--te);border-color:var(--te);color:#fff}
+.btn.dan{background:transparent;border-color:var(--co);color:var(--co)}
+.btn.sm{min-height:34px;font-size:13px;padding:0 10px}
+.btn.ghost{background:transparent;color:#fff;border-color:#fff6}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.lnk:focus-visible,.nav button:focus-visible{outline:2px solid var(--te);outline-offset:2px}
+.lnk{border:0;background:none;color:var(--te);font:500 14px "Fira Sans";cursor:pointer;text-decoration:underline;padding:6px 2px}
+
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.lcard{background:var(--card);border-radius:12px;box-shadow:0 3px 10px #0002;padding:28px;width:min(400px,100%);display:grid;gap:12px}
+.lcard h1{font-size:28px;font-weight:800;text-align:center}
+.lsub{margin:0;color:var(--mut);text-align:center}
+.logo.lg{width:64px;height:64px;justify-self:center;background:var(--bg)}
+.lmsg{margin:0;font-size:14px;min-height:1.2em;color:var(--te)}
+.lmsg.err{color:var(--co)}
+.llinks{display:flex;justify-content:space-between;flex-wrap:wrap}
+
+/* campos */
+.fl{display:grid;gap:4px;font-size:13px;font-weight:500;color:var(--mut)}
+.fl input,.fl select,.fl textarea,.fbar select,.tb input,.tb select{font:15px "Fira Sans";min-height:40px;border:1px solid var(--gr);border-radius:4px;background:var(--card);color:var(--ink);padding:0 10px}
+.fl textarea{min-height:70px;padding:8px 10px;resize:vertical}
+.fl input:focus-visible,.fl select:focus-visible,.fl textarea:focus-visible,.fbar select:focus-visible,.tb input:focus-visible,.tb select:focus-visible{outline:2px solid var(--te);outline-offset:0}
+.fl .req{color:var(--co)}
+.fl.bad input,.fl.bad select{border-color:var(--co)}
+.fl .em{color:var(--co);font-size:12px;min-height:0}
+
+/* navegación */
+.nav{background:var(--dark);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(2vw,12px);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-size:18px;font-weight:800;letter-spacing:.04em}
+.tabsN{display:flex;gap:4px;flex:1;flex-wrap:wrap}
+.tabsN button{font:500 14px "Fira Sans";min-height:38px;padding:0 12px;border:0;border-radius:4px;background:transparent;color:#c8cad6;cursor:pointer}
+.tabsN button:hover{color:#fff;background:#ffffff14}
+.tabsN button[aria-current=page]{background:var(--co);color:#fff}
+.who{display:grid;text-align:right;font-size:14px;line-height:1.2}
+.who small{color:#9fe3ef;font-size:12px;text-transform:capitalize}
+
+/* barra de filtros del dashboard */
+.fbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:16px;padding:12px 16px}
+.fbar label{display:grid;gap:3px;font-size:13px;color:var(--mut);font-weight:500}
+.fbar select{min-width:150px}
+.fbar-sp{flex:1}
+
+/* vistas de gestión */
+.pg{max-width:1320px;margin:0 auto;padding:18px max(2vw,12px) 40px}
+.pg>h1{font-size:26px;font-weight:800;margin:0 0 4px}
+.pg>p.ds{margin:0 0 14px;color:var(--mut)}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}
+.tb label{display:grid;gap:3px;font-size:13px;color:var(--mut);font-weight:500}
+.tb .sp{flex:1}
+.tw{background:var(--card);border-radius:10px;box-shadow:0 2px 6px #0000001a;overflow:auto}
+.tw table th{background:var(--card);padding:10px 8px}
+.tw table td{padding:8px}
+.tw tr:hover td{background:light-dark(#f6f6f8,#272a36)}
+.acts-c{white-space:nowrap;text-align:right}
+.acts-c .btn{margin-left:4px}
+.pag{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:14px;color:var(--mut)}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--gr);color:var(--ink)}
+.badge.ok{background:light-dark(#d5f0f4,#164a54);color:light-dark(#0f5966,#bfeef6)}
+.badge.co{background:light-dark(#fde0e7,#5a1f2e);color:light-dark(#a3193b,#ffc2d1)}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.subtabs button{font:600 13px "Fira Sans";min-height:34px;padding:0 12px;border-radius:4px;border:0;background:var(--gr);color:var(--ink);cursor:pointer}
+.subtabs button[aria-pressed=true]{background:var(--co);color:#fff}
+.vacio{padding:24px;color:var(--mut);text-align:center}
+
+/* diálogos */
+.dlg{border:0;border-radius:12px;padding:0;width:min(760px,96vw);background:var(--card);color:var(--ink);box-shadow:0 10px 40px #0005}
+.dlg.sm{width:min(440px,96vw)}
+.dlg::backdrop{background:#14151cb3}
+.dlg form{padding:22px;display:grid;gap:14px;max-height:88vh;overflow:auto}
+.dlg h2{font-size:20px;font-weight:700}
+.dlg p{margin:0;color:var(--mut)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fg .full{grid-column:1/-1}
+.fs{border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:12px}
+.fs legend{font-weight:600;padding:0 6px;color:var(--ink)}
+.dacts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.derr{color:var(--co);font-size:14px;margin:0}
+.seg2{display:flex;gap:6px}
+.seg2 button{flex:1}
+.prev{font-size:13px;max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.prev td,.prev th{padding:4px 6px}
+.diff{font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word;color:var(--mut);margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--dark);color:#fff;padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:90vw}
+.toast.on{opacity:1}
+.toast.err{background:#a3193b}
+@media(max-width:700px){.fg{grid-template-columns:minmax(0,1fr)}.who{display:none}.nav{gap:6px}}
+button.ibtn{border:0}
+.dlg p.derr{color:var(--co)}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DASHBOARD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ===== Inicio de sesión ===== -->
+<main id="vLogin" class="login" hidden>
+ <form class="lcard" id="fLogin" novalidate>
+  <div class="logo lg" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 36 36"><path d="M4 23l3-8c.6-1.6 1.8-2.5 3.5-2.5h15c1.7 0 2.9.9 3.5 2.5l3 8v5h-28z" fill="none" stroke="#1a8ca0" stroke-width="2.6" stroke-linejoin="round"/><circle cx="10.5" cy="28" r="3.2" fill="#f43f68"/><circle cx="25.5" cy="28" r="3.2" fill="#f43f68"/><path d="M9 18h18" stroke="#2c2e3b" stroke-width="2.4"/></svg></div>
+  <h1>DASHBOARD</h1>
+  <p class="lsub" id="lMode">Ingresa con tu cuenta</p>
+  <label class="fl" id="lNomW" hidden>Nombre<input id="lNom" autocomplete="name" maxlength="80"></label>
+  <label class="fl">Correo<input id="lEmail" type="email" autocomplete="email" required></label>
+  <label class="fl" id="lPassW">Contraseña<input id="lPass" type="password" autocomplete="current-password" minlength="8" required></label>
+  <button class="btn pri" id="lBtn" type="submit">Ingresar</button>
+  <p class="lmsg" id="lMsg" role="status"></p>
+  <div class="llinks"><button type="button" class="lnk" id="lToggle">Crear cuenta</button><button type="button" class="lnk" id="lReset">Olvidé mi contraseña</button></div>
+ </form>
+</main>
+
+<!-- ===== Cuenta pendiente ===== -->
+<main id="vPend" class="login" hidden>
+ <div class="lcard">
+  <h1>Cuenta pendiente</h1>
+  <p class="lsub">Tu cuenta <b id="pEmail"></b> fue creada, pero un administrador aún debe asignarte un rol (lector, editor o admin). Vuelve a ingresar cuando te avisen.</p>
+  <button class="btn" data-salir>Salir</button>
+ </div>
+</main>
+
+<!-- ===== Aplicación ===== -->
+<div id="vApp" hidden>
+ <nav class="nav" aria-label="Secciones">
+  <b class="brand">DASHBOARD</b>
+  <div class="tabsN" id="nav">
+   <button data-v="dashboard" aria-current="page">Dashboard</button>
+   <button data-v="ventas">Ventas</button>
+   <button data-v="vehiculos">Inventario</button>
+   <button data-v="clientes" data-rol="editor">Clientes</button>
+   <button data-v="catalogos" data-rol="admin">Catálogos</button>
+   <button data-v="usuarios" data-rol="admin">Usuarios</button>
+   <button data-v="papelera" data-rol="admin">Papelera</button>
+   <button data-v="auditoria" data-rol="admin">Auditoría</button>
+  </div>
+  <span class="who"><span id="uName"></span><small id="uRol"></small></span>
+  <button class="btn sm ghost" data-salir>Salir</button>
+ </nav>
+
+ <!-- Dashboard -->
+ <section id="s-dashboard" class="view">
+ <div class="wrap">
+  <div class="fbar card" id="fbar">
+   <label>Marca<select id="xMarca"><option value="">Todas</option></select></label>
+   <label>Sucursal<select id="xSuc"><option value="">Todas</option></select></label>
+   <label>Vendedor<select id="xVen"><option value="">Todos</option></select></label>
+   <label>Ventas<select id="xHis"><option value="">Todas</option><option value="h">Solo históricas</option><option value="n">Solo registradas en la app</option></select></label>
+   <span class="fbar-sp"></span>
+   <button class="btn sm" id="bRefrescar" type="button">Actualizar datos</button>
+  </div>
+  <div class="top">
+   <aside class="side">
+    <h3><span>Combustible</span><button class="clr" data-clear="f">Todos</button></h3>
+    <div class="chips one" id="fF"></div>
+    <div class="stat"><div>Ingresos <span style="color:var(--te)">totales</span><small>Suma de precios de venta</small></div><b id="sRev"></b></div>
+    <div class="stat"><div>Precio <span style="color:var(--co)">promedio</span><small>Por unidad vendida</small></div><b id="sAvg"></b></div>
+    <div class="stat"><div>En <span style="color:var(--te)">stock</span><small>Vehículos sin vender</small></div><b id="sStock"></b></div>
+   </aside>
+   <div class="mid">
+    <header class="head">
+     <div class="logo" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36"><path d="M4 23l3-8c.6-1.6 1.8-2.5 3.5-2.5h15c1.7 0 2.9.9 3.5 2.5l3 8v5h-28z" fill="none" stroke="#1a8ca0" stroke-width="2.6" stroke-linejoin="round"/><circle cx="10.5" cy="28" r="3.2" fill="#f43f68"/><circle cx="25.5" cy="28" r="3.2" fill="#f43f68"/><path d="M9 18h18" stroke="#2c2e3b" stroke-width="2.4"/></svg></div>
+     <div style="flex:1"><h1>DASHBOARD</h1><p id="hSub"></p><p class="msg" id="msg" role="status"></p></div>
+     <div class="imp"><button class="ibtn" id="bImportar" type="button" data-rol="editor">Importar CSV / Excel</button><button class="obtn" id="bExportar" type="button">Exportar a Excel</button></div>
+    </header>
+    <div class="kpis" id="kpis"></div>
+   </div>
+   <aside class="side">
+    <h3><span>Transmisión</span><button class="clr" data-clear="t">Todas</button></h3>
+    <div class="chips one" id="fT"></div>
+    <h3 style="margin-top:14px"><span>Segmento</span><button class="clr" data-clear="s">Todos</button></h3>
+    <div class="chips" id="fS"></div>
+    <div class="stat"><div>Antigüedad<small>Años promedio al vender</small></div><b id="sAge"></b></div>
+    <div class="stat"><label for="refY">Año de venta<small>Base para la antigüedad</small></label><input id="refY" type="number" min="1990" max="2100" step="1" class="yin"></div>
+   </aside>
+  </div>
+
+  <div class="body">
+   <div class="lc">
+    <div class="tile t1"><h3 id="tRevH">Ingresos 2026</h3><small>Escenario con el mismo número de unidades</small><b id="tRev"></b><small id="tRev2"></small></div>
+    <div class="tile t2"><h3>Pérdida de valor</h3><small>Por cada año que el auto sigue en stock</small><b id="tDep"></b><small id="tDep2"></small></div>
+    <div class="tile t3"><h3 id="tKmH">Unidades por kilometraje</h3><small id="tKmS">Recorrido del auto al venderse</small><ul id="tKm"></ul></div>
+   </div>
+   <div>
+    <div class="grid">
+     <div class="card w2">
+      <h2>Precio promedio según antigüedad<small id="lSub"></small></h2><span class="mk">✓</span>
+      <div class="fig" id="fL"><svg id="sL" role="img" aria-label="Precio promedio por años de antigüedad"></svg><div class="tip" id="tpL"></div></div>
+      <div class="legend"><span><i style="background:var(--te);border-radius:2px"></i>Precio promedio vendido</span><span><i style="background:var(--co)"></i>Curva de depreciación estimada</span></div>
+     </div>
+     <div class="card">
+      <h2>Mezcla de ventas: actual vs próximo año<small>Proyección por cohortes de año de modelo</small></h2>
+      <div class="tabs" id="mxT"><button data-k="F" aria-pressed="true">Combustible</button><button data-k="T" aria-pressed="false">Transmisión</button><button data-k="S" aria-pressed="false">Segmento</button></div>
+      <div class="scroll" style="max-height:none"><table><thead><tr><th>Tipo</th><th class="n">Actual</th><th class="n" id="mxY">2026</th><th class="n">Cambio</th></tr></thead><tbody id="mxB"></tbody></table></div>
+      <p class="note2" id="mxN"></p>
+     </div>
+     <div class="card">
+      <h2>Top 10 modelos<small>Unidades vendidas</small></h2><span class="mk" style="color:var(--co)">✓</span>
+      <div class="plist" id="top"></div>
+      <div class="avg"><span>Prom. unidades<small>Por modelo del top 10</small></span><b id="tAvg"></b></div>
+     </div>
+     <div class="card">
+      <h2>Combustible: hoy y el próximo año<small>Participación en unidades vendidas</small></h2><span class="mk" style="color:#e0a800">★</span>
+      <div id="gF"></div>
+      <h2 style="margin-top:22px">Unidades por rango de precio</h2>
+      <div class="hb" id="hb"></div>
+     </div>
+     <div class="card">
+      <h2>Participación por segmento<small id="sgTot"></small></h2><span class="mk" style="color:var(--co)">✓</span>
+      <div class="dl"><ul class="leg" id="sLeg"></ul><div class="donut"><svg viewBox="0 0 200 200" id="sD"></svg></div></div>
+      <div class="scroll" style="max-height:none"><table style="margin-top:14px"><thead><tr><th>Segmento</th><th class="n">Unid.</th><th class="n">Precio prom.</th><th class="n">Ingresos</th></tr></thead><tbody id="sTb"></tbody></table></div>
+     </div>
+     <div class="card w2">
+      <h2>Unidades por año de modelo y combustible<small>Los modelos más nuevos ya se venden con menos diésel</small></h2><span class="mk" style="color:#e0a800">★</span>
+      <div class="fig" id="fG" style="min-height:260px"><svg id="sG" role="img" aria-label="Unidades por año de modelo y combustible"></svg><div class="tip" id="tpG"></div></div>
+      <div class="legend" id="gLeg"></div>
+     </div>
+     <div class="card">
+      <h2>Top modelos por ingresos<small>Suma de precios de venta</small></h2><span class="mk">✓</span>
+      <div class="hb" id="rv"></div>
+      <p class="note2" id="rvN"></p>
+     </div>
+    </div>
+   </div>
+  </div>
+  <h2 class="ph" id="pH">5 predicciones para 2026</h2>
+  <div class="acts" id="acts"></div>
+  <div class="foot"><span id="ft1"></span><span>Método: regresión del precio (en logaritmo) según antigüedad, recorrido, motor, transmisión, combustible y segmento. La mezcla del próximo año desplaza un año cada cohorte de año de modelo y extrapola la tendencia de los 5 años de modelo más recientes. Los datos se leen de la base de datos en cada actualización.</span></div>
+ </div>
+ </section>
+
+ <!-- Secciones de gestión (las arma js/crud.js) -->
+ <section id="s-ventas" class="view" hidden></section>
+ <section id="s-vehiculos" class="view" hidden></section>
+ <section id="s-clientes" class="view" hidden></section>
+ <section id="s-catalogos" class="view" hidden></section>
+ <section id="s-usuarios" class="view" hidden></section>
+ <section id="s-papelera" class="view" hidden></section>
+ <section id="s-auditoria" class="view" hidden></section>
+</div>
+
+<!-- Diálogos -->
+<dialog id="dlg" class="dlg"><form method="dialog" id="dlgF" novalidate></form></dialog>
+<dialog id="cfm" class="dlg sm"><form method="dialog"><h2 id="cfmT"></h2><p id="cfmM"></p><div class="dacts"><button class="btn" value="no">Cancelar</button><button class="btn pri" id="cfmOk" value="si">Confirmar</button></div></form></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/crud.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

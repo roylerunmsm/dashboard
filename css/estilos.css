@@ -1,0 +1,141 @@
+/* VOICE work: tablero de gerencia, mismo estilo del dashboard anterior
+   IDEA tablero Excel de tarjetas blancas sobre gris, franja oscura de título y chips de filtro coral
+   PICTURE la curva de depreciación por antigüedad y los anillos de indicadores
+   COLOUR gris claro, grafito #2c2e3b, coral #f43f68, verde azulado #1a8ca0
+   TYPE Fira Sans 800 + Fira Sans
+   LAYOUT filtros a los lados del título oscuro, KPI sobre la franja, columna de tarjetas de color a la izquierda, cuadrícula de tarjetas; en teléfono todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#e3e4e8,#14151c);--card:light-dark(#ffffff,#21232e);--ink:light-dark(#22232c,#eceef4);--mut:light-dark(#5f6270,#a6a9b8);--dark:#2c2e3b;--seg:light-dark(#2c2e3b,#9da1b8);--co:light-dark(#f43f68,#ff5a7e);--te:light-dark(#1a8ca0,#2bb3c9);--gr:light-dark(#c9cad1,#3a3d4c);--line:light-dark(#e7e8ec,#30333f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Fira Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1320px;margin:0 auto;padding:16px max(2vw,12px) 28px}
+.top{display:grid;grid-template-columns:210px minmax(0,1fr) 210px;gap:16px;align-items:start}
+.side{background:var(--card);border-radius:10px;padding:14px;box-shadow:0 2px 6px #0000001a}
+.side h3{font-size:16px;font-weight:600;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.side h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--co);margin-right:8px}
+.side h3 span{flex:1}
+.clr{border:0;background:none;color:var(--mut);font:500 13px "Fira Sans";cursor:pointer;min-height:32px;padding:0 4px;text-decoration:underline}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.chip{font:600 13px "Fira Sans";min-height:38px;border:0;border-radius:4px;background:var(--co);color:#fff;cursor:pointer;opacity:.45;padding:0 6px}
+.chip[aria-pressed=true]{opacity:1;box-shadow:inset 0 -3px 0 #0003}
+.chip:focus-visible,.clr:focus-visible{outline:2px solid var(--te);outline-offset:2px}
+.chips.one{grid-template-columns:minmax(0,1fr)}
+.stat{margin-top:14px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:2px 8px;font-size:14px}
+.stat b{font-size:26px;margin-left:auto;font-weight:800;white-space:nowrap}
+.stat small{display:block;color:var(--mut);font-size:13px}
+.head{background:var(--dark);border-radius:0 0 10px 10px;padding:18px 22px 90px;flex-wrap:wrap;color:#fff;display:flex;gap:16px;align-items:center}
+.logo{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.head h1{font-size:clamp(22px,2.4vw,30px);font-weight:700;text-wrap:balance}
+.head p{margin-top:4px;color:#c8cad6;font-size:15px}
+.imp{display:flex;flex-direction:column;gap:6px;flex:none}
+.imp input{position:absolute;width:1px;height:1px;opacity:0}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:4px;background:var(--co);color:#fff;font:600 14px "Fira Sans";cursor:pointer;white-space:nowrap}
+.ibtn::before{content:"";width:14px;height:14px;margin-right:8px;background:linear-gradient(#fff,#fff) 6px 0/2px 10px no-repeat,linear-gradient(#fff,#fff) 0 12px/14px 2px no-repeat}
+.ibtn:focus-visible,.obtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.obtn{min-height:36px;border:1px solid #fff6;background:transparent;color:#fff;border-radius:4px;font:500 13px "Fira Sans";cursor:pointer}
+.head .msg{margin-top:6px;font-size:13px;color:#9fe3ef;min-height:0}
+.head .msg.err{color:#ff9db1}
+body.drag::after{content:"Suelta el archivo para actualizar el dashboard";position:fixed;inset:12px;border:3px dashed var(--co);border-radius:12px;background:#2c2e3bdd;color:#fff;display:grid;place-items:center;font:600 22px "Fira Sans";z-index:9}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:-74px 18px 0}
+.card{background:var(--card);border-radius:10px;padding:16px;box-shadow:0 3px 8px #0000001f;position:relative}
+.kpi{display:flex;align-items:center;gap:14px;min-height:112px}
+.kpi .num{font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1;white-space:nowrap}
+.kpi .lab{font-size:15px;font-weight:500}
+.kpi .lab em{font-style:normal;color:var(--co)}
+.kpi .lab small{display:block;color:var(--mut);font-size:13px}
+.ring{flex:none;width:84px;height:84px}
+.ring text{font:700 18px "Fira Sans";fill:var(--ink)}
+.body{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;margin-top:18px}
+.lc{display:grid;gap:14px;align-content:start}
+.tile{border-radius:8px;padding:14px;color:#fff;box-shadow:0 3px 8px #0000001f}
+.tile h3{font-size:17px;font-weight:600}
+.tile small{display:block;font-size:13px;opacity:.88}
+.tile b{display:block;font-size:34px;font-weight:800;margin-top:6px;white-space:nowrap}
+.t1{background:var(--te)}.t2{background:var(--dark)}.t3{background:var(--co)}
+.tile ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px;font-size:14px}
+.tile li{display:flex;justify-content:space-between;gap:8px}
+.tile li::before{content:"";width:10px;height:10px;background:#fff;margin:4px 8px 0 0;flex:none}
+.tile li span{flex:1}
+.tile li b{display:inline;font-size:17px;margin:0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.w2{grid-column:span 2}
+.card h2{font-size:17px;font-weight:600;border-left:3px solid var(--gr);padding-left:8px}
+.card h2 small{display:block;font-size:13px;color:var(--mut);font-weight:400;margin-top:2px}
+.card .mk{position:absolute;right:14px;top:14px;color:var(--te);font-size:18px}
+.fig{position:relative;min-height:280px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px "Fira Sans";fill:var(--mut)}
+svg .v{fill:var(--ink);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--dark);color:#fff;font-size:13px;padding:7px 9px;border-radius:4px;white-space:nowrap;opacity:0;z-index:3}
+.plist{display:grid;gap:2px;margin-top:12px;font-size:14px}
+.plist div{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 6px}
+.plist i{width:10px;height:10px;background:var(--co)}
+.plist span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plist b{font-weight:500;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.plist .hi{background:var(--co);color:#fff}.plist .hi b{color:#fff}.plist .hi i{background:#fff}
+.plist .lo{background:var(--te);color:#fff}.plist .lo b{color:#fff}.plist .lo i{background:#fff}
+.avg{display:flex;justify-content:space-between;align-items:end;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.avg span{color:var(--te);font-weight:600;font-size:15px}.avg small{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.avg b{font-size:34px;font-weight:800}
+.gbar{margin-top:16px}
+.gbar p{font-size:14px;margin:0 0 4px}
+.gbar div{display:grid;grid-template-columns:minmax(0,1fr) 3.4em;gap:10px;align-items:center}
+.gbar .tr{height:20px;background:var(--gr);display:flex}
+.gbar .tr i{display:block;height:100%}
+.gbar b{font-size:16px;font-weight:600;text-align:right}
+.hb{display:grid;gap:6px;margin-top:14px;font-size:14px}
+.hb div{display:grid;grid-template-columns:8.6em minmax(0,1fr);gap:8px;align-items:center}
+.hb span{text-align:right}
+.hb .tr{display:flex;align-items:center;gap:8px}
+.hb .tr i{display:block;height:15px;background:var(--te)}
+.hb .tr i.c{background:var(--co)}
+.hb .tr b{font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;align-items:center;margin-top:8px}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px}
+.leg li{display:flex;gap:8px;align-items:center}
+.leg i{width:12px;height:12px;flex:none}
+.leg b{font-weight:600;min-width:3.4em;text-align:right}
+.donut{position:relative;aspect-ratio:1;max-width:200px;width:100%;justify-self:center}
+.donut svg{width:100%;height:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tabs button{font:600 13px "Fira Sans";min-height:34px;padding:0 12px;border-radius:4px;border:0;background:var(--gr);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--co);color:#fff}
+.scroll{overflow-x:auto;max-height:290px;overflow-y:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{color:var(--mut);font-weight:500;font-size:13px;position:sticky;top:0;background:var(--card)}
+.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.t td{font-weight:700;color:var(--co)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.acts .card{border-top:4px solid var(--co)}
+.acts .card:nth-child(even){border-top-color:var(--te)}
+.acts b{display:block;font-size:16px;margin-bottom:6px}
+.acts p{margin:0;font-size:14px;color:var(--mut)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px;font-size:14px;color:var(--mut)}
+.foot b{color:var(--te)}
+.foot span{max-width:62ch}
+.empty{color:var(--mut);font-size:14px;padding:20px 0}
+@media(max-width:1100px){.top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mid{grid-column:1/-1;order:-1}.body{grid-template-columns:minmax(0,1fr)}.lc{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.top{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr);margin:-74px 0 0}.lc,.grid,.acts{grid-template-columns:minmax(0,1fr)}.w2{grid-column:auto}.head{padding-bottom:86px}}
+
+.yin{width:5.2em;font:700 20px "Fira Sans";min-height:44px;border:1px solid var(--gr);border-radius:4px;background:var(--card);color:var(--ink);padding:0 8px;text-align:right}
+.yin:focus-visible{outline:2px solid var(--te);outline-offset:1px}
+.stat label{cursor:pointer}
+.note2{font-size:13px;color:var(--mut);margin:10px 0 0}
+.ph{font-size:22px;font-weight:700;margin:24px 0 0}
+.acts{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ph{margin-top:28px}
+.acts .card{display:flex;flex-direction:column;gap:6px}
+.acts b{margin:0}
+.pn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--co);color:#fff;font-weight:700}
+.acts .card:nth-child(even) .pn{background:var(--te)}
+.pt{margin-top:auto;font-size:12px;color:var(--te);font-weight:600;padding-top:6px}
+.gbar p b{font-weight:700}
+.up{color:var(--te)}.down{color:var(--co)}
+@media(max-width:1200px){.acts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.head{align-items:flex-start}.head>div[style]{flex:1 1 60%}.imp{flex:1 1 100%}.logo{width:44px;height:44px}}
+@media(max-width:1100px){.acts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.acts{grid-template-columns:minmax(0,1fr)}}
