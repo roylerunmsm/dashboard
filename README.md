@@ -25,10 +25,12 @@ js/motor.js       Lectura de CSV y motor de análisis/predicciones
 js/dashboard.js   Dibujo del dashboard con datos de la base
 js/crud.js        Ventas, inventario, clientes, catálogos, usuarios, papelera, auditoría, importar/exportar
 js/app.js         Sesión, roles y navegación
-supabase/         Migraciones SQL de la base de datos
 render.yaml       Despliegue en Render (sitio estático)
 ```
 
 ## Base de datos
-Ver `supabase/migrations/`. Tablas principales: `marcas`, `modelos`, `segmentos`, `combustibles`, `transmisiones`,
+Proyecto Supabase `dashboard-autos` (región São Paulo). El esquema, las reglas RLS y los triggers están en las migraciones del proyecto (Supabase → Database → Migrations). Tablas principales: `marcas`, `modelos`, `segmentos`, `combustibles`, `transmisiones`,
 `sucursales`, `vendedores`, `clientes`, `vehiculos`, `ventas`, `perfiles`, `auditoria`.
+
+## Datos históricos
+Se cargaron 10,781 ventas de BMW usados (Reino Unido, 2025), convertidas a soles (S/ 4.55 por £) y de millas a km, con fecha de venta 31/12/2025 y marcadas como históricas.
